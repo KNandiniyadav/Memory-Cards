@@ -1,5 +1,7 @@
-const card = document.querySelector(".card");
+const card1 = document.querySelectorAll(".card");
 
-card.addEventListener("click", () => {
-  card.classList.toggle("flipped");
-});
+for (let card of card1) {
+  card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+  });
+}

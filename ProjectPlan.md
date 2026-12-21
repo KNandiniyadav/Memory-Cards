@@ -32,7 +32,7 @@ Losing
 
 - Timer reaches zero before all pairs are matched.
 - Stop gameplay.
-- Display the losing message.
+- Display the loosing message.
 - Show Play Again.
 
 Restart
