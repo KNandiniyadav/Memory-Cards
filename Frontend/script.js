@@ -23,13 +23,42 @@ function shuffledArray(array) {
   }
   return array;
 }
+
+// Function for starting the timer
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+
+    timerDisplay.textContent = `Timer: ${timeLeft} Seconds`;
+
+    // Stop timer when it reaches zero
+    if (timeLeft === 0) {
+  clearInterval(timerInterval);
+  gameOver = true;
+  timerDisplay.textContent = "Time is up!";
+  }
+    }, 1000);
+  }
+
 shuffledArray(gameCards12);
 console.log(gameCards12);
 
 //creating cards using DOM for front and back
 const emptyContainer = document.querySelector("#container");
 const counterIncrement = document.querySelector(".count");
+const timerDisplay = document.querySelector(".timer");
+const resetButton = document.querySelector("#reset");
 const flippedCards = [];
+
+// Counter for card clicks
+let counter = 0;
+
+// Timer starts at 60 seconds
+let timeLeft = 60;
+let timerInterval;
+
+// Check if the game is over
+let gameOver = false;
 
 for (let i = 0; i < gameCards12.length; i++) {
   const newDiv = document.createElement("div");
@@ -48,6 +77,12 @@ for (let i = 0; i < gameCards12.length; i++) {
   newDiv.appendChild(hidden);
 
   newDiv.addEventListener("click", () => {
+
+    // Stop the game if time is up
+    if (gameOver) {
+    return;
+    }
+
     // 1. Don't allow clicking an already flipped card
     if (newDiv.classList.contains("flipped")) {
       return;
@@ -62,6 +97,15 @@ for (let i = 0; i < gameCards12.length; i++) {
     newDiv.classList.add("flipped");
     flippedCards.push(newDiv);
 
+    // Increase counter when a card is clicked
+    counter++;
+    counterIncrement.textContent = `Counter: ${counter}`;
+
+    // Start timer when the first card is clicked
+    if (counter === 1) {
+    startTimer();
+    }
+
     // 4. Check whether two cards have been revealed
     if (flippedCards.length === 2) {
       setTimeout(() => {
@@ -75,3 +119,20 @@ for (let i = 0; i < gameCards12.length; i++) {
     }
   });
 }
+
+// Reset the game when the button is clicked
+resetButton.addEventListener("click", () => {
+
+  // Stop the timer
+  clearInterval(timerInterval);
+
+  // Reset the game variables
+  counter = 0;
+  timeLeft = 60;
+  gameOver = false;
+
+  // Update the counter and timer
+  counterIncrement.textContent = "Counter: 0";
+  timerDisplay.textContent = "Timer: 60 Seconds";
+
+});
